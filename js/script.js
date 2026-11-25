@@ -144,6 +144,7 @@ const lightboxNext = document.querySelector(".lightbox-next");
 let currentGallery = [];
 let currentImageIndex = 0;
 let currentBaseCategory = "";
+let currentPoster = "";
 
 function isVideoFile(fileName) {
   return /\.(mp4|webm|ogg|mov)$/i.test(fileName || "");
@@ -168,9 +169,13 @@ function updateLightboxImage() {
     if (lightboxImage) lightboxImage.style.display = "none";
     if (lightboxVideo) {
       lightboxVideo.style.display = "block";
-      const videoPath = `assets/videos/${mediaName}`;
+      const videoPath = mediaName.startsWith("assets/") ? mediaName : `assets/videos/${mediaName}`;
       lightboxVideo.muted = true;
-      lightboxVideo.poster = "assets/images/festa15-castelo-01.jpeg";
+      if (currentPoster) {
+        lightboxVideo.poster = currentPoster;
+      } else {
+        lightboxVideo.removeAttribute("poster");
+      }
       lightboxVideo.src = videoPath;
       lightboxVideo.innerHTML = `<source src="${videoPath}" type="video/mp4">`;
       lightboxVideo.currentTime = 0;
@@ -189,7 +194,8 @@ function updateLightboxImage() {
     }
     if (lightboxImage) {
       lightboxImage.style.display = "block";
-      lightboxImage.src = `assets/images/${mediaName}`;
+      const imagePath = mediaName.startsWith("assets/") ? mediaName : `assets/images/${mediaName}`;
+      lightboxImage.src = imagePath;
       lightboxImage.alt = lightboxTitle.textContent;
     }
   }
@@ -246,6 +252,7 @@ function closeLightbox() {
   currentGallery = [];
   currentImageIndex = 0;
   currentBaseCategory = "";
+  currentPoster = "";
 }
 
 document.querySelectorAll(".event-open").forEach(button => {
@@ -274,9 +281,12 @@ document.querySelectorAll(".event-open").forEach(button => {
     */
     currentGallery = images.length
       ? images
-      : [img.src.split("/").pop()];
+      : [mediaEl ? mediaEl.src.split("/").pop() : ""];
 
     currentImageIndex = 0;
+
+    const posterImg = card.querySelector("img");
+    currentPoster = posterImg ? (posterImg.getAttribute("src") || "") : "";
 
     currentBaseCategory = card.querySelector("small")?.textContent || "";
     lightboxTitle.textContent = card.dataset.title;

@@ -438,6 +438,7 @@ h1 em,h2 em{font-style:italic;color:var(--pink)}
   z-index: 2;
   bottom: 28px;
   left: 28px;
+  right: 28px;
   color: #fff;
 }
 
@@ -627,6 +628,7 @@ h1 em,h2 em{font-style:italic;color:var(--pink)}
 
   .workshop-video-label {
     left: 20px;
+    right: 20px;
     bottom: 20px;
   }
 
